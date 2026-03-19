@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sublimo - Premium Subliminal Creator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0f0f1e;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .container {
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .home-bg {
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #0f1629 100%);
+        }
+
+        .max-width {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .home-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .home-title h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            letter-spacing: -2px;
+            font-weight: 800;
+        }
+
+        .home-title p {
+            font-size: 1.5rem;
+            color: #c4a77d;
+            font-weight: 300;
+            margin-bottom: 0.5rem;
+        }
+
+        .home-title .subtitle {
+            font-size: 0.95rem;
+            color: #888;
+            margin-top: 1rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: white;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #999;
+            line-height: 1.6;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .page-title {
+            color: #e9d5ff;
+            margin-bottom: 2.5rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .section {
+            background: rgba(233, 213, 255, 0.05);
+            border: 1px solid rgba(233, 213, 255, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section h2 {
+            color: #e9d5ff;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .file-upload {
+            display: block;
+            background: rgba(167, 107, 207, 0.2);
+            border: 2px dashed #a76bcf;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            color: #e9d5ff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            background: rgba(167, 107, 207, 0.3);
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .slider-group {
+            margin-top: 1.5rem;
+        }
+
+        .slider-group label {
+            color: #c084fc;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.2));
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+            margin-bottom: 1rem;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+        }
+
+        .grid-sounds {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+        }
+
+        .sound-btn {
+            background: rgba(167, 107, 207, 0.1);
+            border: 1px solid rgba(167, 107, 207, 0.3);
+            border-radius: 12px;
+            padding: 1.2rem;
+            color: #e9d5ff;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .sound-btn:hover {
+            background: rgba(167, 107, 207, 0.2);
+        }
+
+        .sound-btn.active {
+            background: rgba(167, 107, 207, 0.4);
+            border: 2px solid #a76bcf;
+        }
+
+        .sound-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .volume-controls {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(167, 107, 207, 0.2);
+        }
+
+        .volume-controls h3 {
+            color: #c084fc;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .volume-item {
+            margin-bottom: 1rem;
+        }
+
+        .volume-item label {
+            color: #b6a5e8;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, #a76bcf, #c084fc);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            min-width: 180px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .quick-bg {
+            background: linear-gradient(135deg, #1a0033 0%, #330066 50%, #1a0033 100%);
+        }
+
+        .advanced-bg {
+            background: linear-gradient(135deg, #003d66 0%, #004499 50%, #001a33 100%);
+        }
+
+        .adv-section {
+            background: rgba(165, 243, 252, 0.05);
+            border: 1px solid rgba(165, 243, 252, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .adv-section h2 {
+            color: #a5f3fc;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .adv-title {
+            color: #a5f3fc;
+            margin-bottom: 2.5rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .file-upload-adv {
+            display: block;
+            background: rgba(6, 182, 212, 0.2);
+            border: 2px dashed #06b6d4;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            color: #a5f3fc;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload-adv:hover {
+            background: rgba(6, 182, 212, 0.3);
+        }
+
+        .file-upload-adv input[type="file"] {
+            display: none;
+        }
+
+        .file-item {
+            background: rgba(6, 182, 212, 0.1);
+            padding: 0.8rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #a5f3fc;
+            font-size: 0.85rem;
+        }
+
+        .remove-btn {
+            background: rgba(255, 0, 0, 0.3);
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            border-radius: 4px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.8rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .grid-sounds-adv {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sound-btn-adv {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            color: #a5f3fc;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .sound-btn-adv:hover {
+            background: rgba(6, 182, 212, 0.2);
+        }
+
+        .sound-btn-adv.active {
+            background: rgba(6, 182, 212, 0.3);
+            border: 2px solid #06b6d4;
+        }
+
+        .sound-icon-adv {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .volume-controls-adv {
+            background: rgba(6, 182, 212, 0.1);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .volume-item-adv label {
+            color: #67e8f9;
+            font-size: 0.85rem;
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        .action-btn-adv {
+            background: linear-gradient(135deg, #06b6d4, #67e8f9);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            min-width: 180px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .action-btn-adv:hover {
+            transform: scale(1.05);
+        }
+
+        .frequency-bg {
+            background: linear-gradient(135deg, #332200 0%, #664400 50%, #331100 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .freq-card {
+            background: rgba(245, 158, 11, 0.1);
+            border: 2px solid rgba(245, 158, 11, 0.3);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            max-width: 600px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            animation: fadeIn 0.8s ease;
+        }
+
+        .freq-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .freq-title {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .freq-text {
+            color: #fcd34d;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .freq-hint {
+            background: rgba(245, 158, 11, 0.15);
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            border-radius: 8px;
+            color: #fbbf24;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .aff-bg {
+            background: linear-gradient(135deg, #330033 0%, #660066 50%, #330033 100%);
+        }
+
+        .aff-title {
+            color: #f472b6;
+            margin-bottom: 2.5rem;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .aff-section {
+            background: rgba(236, 72, 153, 0.05);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .aff-section h2 {
+            color: #f472b6;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            background: rgba(236, 72, 153, 0.1);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            color: #f8bbd0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #ec4899;
+            background: rgba(236, 72, 153, 0.15);
+        }
+
+        textarea::placeholder {
+            color: rgba(248, 187, 208, 0.5);
+        }
+
+        .voice-section h3 {
+            color: #f472b6;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .voice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .voice-btn {
+            background: rgba(236, 72, 153, 0.1);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            color: #f472b6;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+        }
+
+        .voice-btn:hover {
+            background: rgba(236, 72, 153, 0.2);
+        }
+
+        .voice-btn.active {
+            background: rgba(236, 72, 153, 0.4);
+            border: 2px solid #ec4899;
+        }
+
+        .voice-icon {
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .control-item {
+            background: rgba(236, 72, 153, 0.1);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(236, 72, 153, 0.2);
+        }
+
+        .control-item label {
+            color: #f472b6;
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .control-item .value {
+            color: #f8bbd0;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+        }
+
+        .action-btn-aff {
+            background: linear-gradient(135deg, #ec4899, #f472b6);
+            border: none;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            min-width: 180px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .action-btn-aff:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+        }
+
+        .action-btn-aff:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        .action-btn-aff:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+
+        .aff-info {
+            background: rgba(236, 72, 153, 0.1);
+            border-left: 4px solid #ec4899;
+            padding: 1rem;
+            border-radius: 8px;
+            color: #f8bbd0;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(236, 72, 153, 0.2);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #f8bbd0;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn:hover {
+            color: #f472b6;
+        }
+
+        .tab-btn.active {
+            color: #f472b6;
+            border-bottom-color: #ec4899;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .home-title h1 {
+                font-size: 2.5rem;
+            }
+
+            .page-title, .adv-title {
+                font-size: 1.8rem;
+            }
+
+            .grid-sounds, .grid-sounds-adv {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HOME PAGE -->
+    <div id="home" class="container home-bg">
+        <div class="max-width">
+            <div class="home-title">
+                <h1>✨ SUBLIMO</h1>
+                <p>Create Subliminals With Precision</p>
+                <p class="subtitle">Harness the power of audio manipulation. Merge affirmations with ambient soundscapes and advanced frequency tools.</p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card" onclick="showPage('quick')" style="--color: #8b5cf6;">
+                    <div class="card-icon">⚡</div>
+                    <h3>Quick Subliminal</h3>
+                    <p>Upload affirmations, add built-in sounds, and mix instantly.</p>
+                </div>
+
+                <div class="card" onclick="showPage('advanced')" style="--color: #06b6d4;">
+                    <div class="card-icon">🎛️</div>
+                    <h3>Advanced Studio</h3>
+                    <p>Full control: custom audio files, advanced mixing, complete customization.</p>
+                </div>
+
+                <div class="card" onclick="showPage('frequency')" style="--color: #f59e0b;">
+                    <div class="card-icon">📡</div>
+                    <h3>Frequency Lab</h3>
+                    <p>Add binaural beats and frequency layering for enhanced results.</p>
+                </div>
+
+                <div class="card" onclick="showPage('affirmation-creator')" style="--color: #ec4899;">
+                    <div class="card-icon">💬</div>
+                    <h3>Affirmation Creator</h3>
+                    <p>Write affirmations and convert them to speech with celebrity voices.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK PAGE -->
+    <div id="quick" class="container quick-bg hidden">
+        <div class="max-width">
+            <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+            <h1 class="page-title">⚡ Quick Subliminal Creator</h1>
+
+            <div class="section">
+                <h2>Step 1: Your Affirmations</h2>
+                <label class="file-upload">
+                    <span id="quickAffName">🎙️ Upload Affirmation Audio</span>
+                    <input type="file" accept="audio/*" onchange="quickAffirmation(event)">
+                </label>
+                <div id="quickAffSliders" class="slider-group" style="display: none;">
+                    <label>Speed Control: <span id="quickSpeed">1.0</span>x</label>
+                    <input type="range" min="0.5" max="2" step="0.1" value="1" onchange="updateQuickSpeed(this.value)">
+                    <label>Volume: <span id="quickVol">100</span>%</label>
+                    <input type="range" min="0" max="1" step="0.05" value="1" onchange="updateQuickVol(this.value)">
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Step 2: Background Soundscapes</h2>
+                <div class="grid-sounds" id="quickSounds"></div>
+                <div id="quickVolControls" class="volume-controls" style="display: none;"></div>
+            </div>
+
+            <div class="button-group">
+                <button class="action-btn">🔊 Preview Mix</button>
+                <button class="action-btn">⬇️ Export Subliminal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADVANCED PAGE -->
+    <div id="advanced" class="container advanced-bg hidden">
+        <div class="max-width">
+            <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+            <h1 class="adv-title">🎛️ Advanced Studio</h1>
+
+            <div class="grid-2">
+                <div class="adv-section">
+                    <h2>Affirmation Track</h2>
+                    <label class="file-upload-adv">
+                        <span id="advAffName">🎙️ Upload Affirmation</span>
+                        <input type="file" accept="audio/*" onchange="advAffirmation(event)">
+                    </label>
+                    <div id="advAffSliders" class="slider-group" style="display: none;">
+                        <label>Speed: <span id="advSpeed">1.0</span>x</label>
+                        <input type="range" min="0.5" max="2" step="0.1" value="1" onchange="updateAdvSpeed(this.value)">
+                        <label>Volume: <span id="advVol">100</span>%</label>
+                        <input type="range" min="0" max="1" step="0.05" value="1" onchange="updateAdvVol(this.value)">
+                    </div>
+                </div>
+
+                <div class="adv-section">
+                    <h2>Custom Audio Files</h2>
+                    <label class="file-upload-adv">
+                        🎵 Add Custom Audio
+                        <input type="file" accept="audio/*" onchange="addCustomAudio(event)">
+                    </label>
+                    <div id="advFiles"></div>
+                </div>
+            </div>
+
+            <div class="adv-section">
+                <h2>Background Soundscapes</h2>
+                <div class="grid-sounds-adv" id="advSounds"></div>
+                <div id="advVolControls" class="volume-controls-adv" style="display: none;"></div>
+            </div>
+
+            <div class="button-group">
+                <button class="action-btn-adv">🔊 Preview Mix</button>
+                <button class="action-btn-adv">⬇️ Export Subliminal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FREQUENCY PAGE -->
+    <div id="frequency" class="container frequency-bg hidden">
+        <button class="back-btn" onclick="showPage('home')" style="position: absolute; top: 2rem; left: 2rem;">← Back to Home</button>
+        <div class="freq-card">
+            <div class="freq-icon">📡</div>
+            <div class="freq-title">Coming Soon</div>
+            <p class="freq-text">The Frequency Lab is under construction. Soon you'll be able to add binaural beats, isochronic tones, and custom frequency layers to amplify your subliminal's effectiveness.</p>
+            <div class="freq-hint">💡 Expected Features: Binaural beat generation, frequency customization, phase alignment, and export options.</div>
+        </div>
+    </div>
+
+    <!-- AFFIRMATION CREATOR PAGE -->
+    <div id="affirmation-creator" class="container aff-bg hidden">
+        <div class="max-width">
+            <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+            <h1 class="aff-title">💬 Affirmation Creator</h1>
+
+            <div class="aff-info">
+                💡 Write your affirmations below, choose a celebrity voice, adjust pitch and speed, and preview your audio. Then export it to use in your subliminals!
+            </div>
+
+            <!-- Text Input Section -->
+            <div class="aff-section">
+                <h2>Step 1: Write Your Affirmations</h2>
+                <textarea id="affirmationText" placeholder="Type your affirmations here... Example: I am confident, successful, and worthy of all good things."></textarea>
+                <div class="control-item" style="margin-top: 1rem;">
+                    <label>Character Count: <span id="charCount">0</span> / 500</label>
+                </div>
+            </div>
+
+            <!-- Voice Selection Section -->
+            <div class="aff-section">
+                <h2>Step 2: Select a Voice</h2>
+                
+                <div class="tabs-container">
+                    <button class="tab-btn active" onclick="switchVoiceTab('male')">👨 Male Voices</button>
+                    <button class="tab-btn" onclick="switchVoiceTab('female')">👩 Female Voices</button>
+                </div>
+
+                <!-- Male Voices -->
+                <div id="male-voices" class="tab-content active">
+                    <div class="voice-section">
+                        <h3>Choose a Male Celebrity Voice</h3>
+                        <div class="voice-grid" id="maleVoicesGrid"></div>
+                    </div>
+                </div>
+
+                <!-- Female Voices -->
+                <div id="female-voices" class="tab-content">
+                    <div class="voice-section">
+                        <h3>Choose a Female Celebrity Voice</h3>
+                        <div class="voice-grid" id="femaleVoicesGrid"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="aff-section">
+                <h2>Step 3: Adjust Settings</h2>
+                <div class="controls-grid">
+                    <div class="control-item">
+                        <label for="pitchControl">Pitch</label>
+                        <input type="range" id="pitchControl" min="0.5" max="2" step="0.1" value="1" onchange="updatePitchDisplay()">
+                        <div class="value">Level: <span id="pitchValue">1.0</span></div>
+                    </div>
+
+                    <div class="control-item">
+                        <label for="rateControl">Speed</label>
+                        <input type="range" id="rateControl" min="0.5" max="2" step="0.1" value="1" onchange="updateRateDisplay()">
+                        <div class="value">Rate: <span id="rateValue">1.0</span>x</div>
+                    </div>
+
+                    <div class="control-item">
+                        <label for="volumeControl">Volume</label>
+                        <input type="range" id="volumeControl" min="0" max="1" step="0.05" value="1" onchange="updateVolumeDisplay()">
+                        <div class="value">Level: <span id="volumeValue">100</span>%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="button-group">
+                <button class="action-btn-aff" onclick="previewAffirmation()">🔊 Preview Voice</button>
+                <button class="action-btn-aff" onclick="stopPreview()">⏹️ Stop</button>
+                <button class="action-btn-aff" id="exportBtn" onclick="exportAffirmation()">⬇️ Save Audio File</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sounds = [
+            { id: 'rain-light', name: 'Light Rain', icon: '🌧️' },
+            { id: 'rain-heavy', name: 'Heavy Rain', icon: '⛈️' },
+            { id: 'wind-soft', name: 'Soft Wind', icon: '💨' },
+            { id: 'wind-strong', name: 'Strong Wind', icon: '🌬️' },
+            { id: 'ocean-waves', name: 'Ocean Waves', icon: '🌊' },
+            { id: 'forest-ambience', name: 'Forest', icon: '🌲' }
+        ];
+
+        let quickSelected = [];
+        let quickVols = {};
+        let advSelected = [];
+        let advVols = {};
+        let customFiles = [];
+
+        function showPage(page) {
+            document.getElementById('home').classList.add('hidden');
+            document.getElementById('quick').classList.add('hidden');
+            document.getElementById('advanced').classList.add('hidden');
+            document.getElementById('frequency').classList.add('hidden');
+            document.getElementById('affirmation-creator').classList.add('hidden');
+            document.getElementById(page).classList.remove('hidden');
+
+            if (page === 'quick' && !document.getElementById('quickSounds').innerHTML) {
+                renderQuickSounds();
+            }
+            if (page === 'advanced' && !document.getElementById('advSounds').innerHTML) {
+                renderAdvSounds();
+            }
+            if (page === 'affirmation-creator') {
+                initializeAffirmationCreator();
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function renderQuickSounds() {
+            const grid = document.getElementById('quickSounds');
+            sounds.forEach(s => {
+                const btn = document.createElement('button');
+                btn.className = 'sound-btn';
+                btn.innerHTML = `<div class="sound-icon">${s.icon}</div>${s.name}`;
+                btn.onclick = () => toggleQuickSound(s.id, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderAdvSounds() {
+            const grid = document.getElementById('advSounds');
+            sounds.forEach(s => {
+                const btn = document.createElement('button');
+                btn.className = 'sound-btn-adv';
+                btn.innerHTML = `<div class="sound-icon-adv">${s.icon}</div>${s.name}`;
+                btn.onclick = () => toggleAdvSound(s.id, btn);
+                grid.appendChild(btn);
+            });
+        }
+
+        function toggleQuickSound(id, btn) {
+            if (quickSelected.includes(id)) {
+                quickSelected = quickSelected.filter(x => x !== id);
+                btn.classList.remove('active');
+            } else {
+                quickSelected.push(id);
+                quickVols[id] = 0.5;
+                btn.classList.add('active');
+            }
+            updateQuickVolControls();
+        }
+
+        function toggleAdvSound(id, btn) {
+            if (advSelected.includes(id)) {
+                advSelected = advSelected.filter(x => x !== id);
+                btn.classList.remove('active');
+            } else {
+                advSelected.push(id);
+                advVols[id] = 0.5;
+                btn.classList.add('active');
+            }
+            updateAdvVolControls();
+        }
+
+        function updateQuickVolControls() {
+            const c = document.getElementById('quickVolControls');
+            if (!quickSelected.length) { c.style.display = 'none'; return; }
+            c.style.display = 'block';
+            c.innerHTML = '<h3>Volume Controls</h3>';
+            quickSelected.forEach(id => {
+                const s = sounds.find(x => x.id === id);
+                const v = quickVols[id] || 0.5;
+                c.innerHTML += `<div class="volume-item"><label>${s.name}: ${Math.round(v*100)}%</label><input type="range" min="0" max="1" step="0.05" value="${v}" onchange="quickVols['${id}'] = this.value; this.previousElementSibling.textContent = '${s.name}: ' + Math.round(this.value*100) + '%'"></div>`;
+            });
+        }
+
+        function updateAdvVolControls() {
+            const c = document.getElementById('advVolControls');
+            if (!advSelected.length) { c.style.display = 'none'; return; }
+            c.style.display = 'block';
+            c.innerHTML = '';
+            advSelected.forEach(id => {
+                const s = sounds.find(x => x.id === id);
+                const v = advVols[id] || 0.5;
+                c.innerHTML += `<div class="volume-item-adv"><label>${s.name}: ${Math.round(v*100)}%</label><input type="range" min="0" max="1" step="0.05" value="${v}" onchange="advVols['${id}'] = this.value; this.previousElementSibling.textContent = '${s.name}: ' + Math.round(this.value*100) + '%'"></div>`;
+            });
+        }
+
+        function quickAffirmation(e) {
+            const f = e.target.files[0];
+            if (f) {
+                document.getElementById('quickAffName').textContent = `📄 ${f.name}`;
+                document.getElementById('quickAffSliders').style.display = 'block';
+            }
+        }
+
+        function updateQuickSpeed(v) { document.getElementById('quickSpeed').textContent = parseFloat(v).toFixed(1); }
+        function updateQuickVol(v) { document.getElementById('quickVol').textContent = Math.round(v*100); }
+
+        function advAffirmation(e) {
+            const f = e.target.files[0];
+            if (f) {
+                document.getElementById('advAffName').textContent = `📄 ${f.name}`;
+                document.getElementById('advAffSliders').style.display = 'block';
+            }
+        }
+
+        function updateAdvSpeed(v) { document.getElementById('advSpeed').textContent = parseFloat(v).toFixed(1); }
+        function updateAdvVol(v) { document.getElementById('advVol').textContent = Math.round(v*100); }
+
+        function addCustomAudio(e) {
+            const f = e.target.files[0];
+            if (f) {
+                customFiles.push(f);
+                renderCustomFiles();
+            }
+        }
+
+        function renderCustomFiles() {
+            const c = document.getElementById('advFiles');
+            c.innerHTML = '';
+            customFiles.forEach((f, i) => {
+                c.innerHTML += `<div class="file-item">${f.name} <button class="remove-btn" onclick="customFiles.splice(${i}, 1); renderCustomFiles();">Remove</button></div>`;
+            });
+        }
+
+        // AFFIRMATION CREATOR WITH PROPER VOICE DETECTION & AUDIO EXPORT
+        let allSystemVoices = [];
+        let maleVoices = [];
+        let femaleVoices = [];
+        let selectedVoice = null;
+        let currentUtterance = null;
+        let isPreviewPlaying = false;
+        let audioChunks = [];
+        let mediaRecorder = null;
+
+        function getAccentFromLang(lang) {
+            const accentMap = {
+                'en-US': '🇺🇸 American',
+                'en-GB': '🇬🇧 British',
+                'en-AU': '🇦🇺 Australian',
+                'en-IN': '🇮🇳 Indian',
+                'en-ZA': '🇿🇦 South African',
+                'en-IE': '🇮🇪 Irish',
+                'en-CA': '🇨🇦 Canadian',
+                'en-NZ': '🇳🇿 New Zealand',
+                'en-PH': '🇵🇭 Filipino'
+            };
+            return accentMap[lang] || lang;
+        }
+
+        function detectVoiceGender(voiceObj) {
+            const name = voiceObj.name.toLowerCase();
+            
+            // Strong female indicators
+            const femaleIndicators = ['female', 'woman', 'girl', 'mia', 'victoria', 'karen', 'moira', 'samantha', 'susan', 'victoria', 'fiona', 'amira', 'maja', 'zira'];
+            // Strong male indicators
+            const maleIndicators = ['male', 'man', 'boy', 'david', 'george', 'james', 'oliver', 'lee', 'marcus', 'michael', 'daniel', 'henry', 'bangor', 'ireland'];
+            
+            for (let indicator of femaleIndicators) {
+                if (name.includes(indicator)) return 'female';
+            }
+            
+            for (let indicator of maleIndicators) {
+                if (name.includes(indicator)) return 'male';
+            }
+            
+            // If no clear indicator, try to guess from pitch (if available)
+            // Google voices: Female names vs Male names
+            const unknownName = name;
+            
+            // Common female voice names
+            if (unknownName.match(/\b(clara|jenny|emma|olivia|amy|chloe|amy|anna|bella|caroline|diana|ella|georgia|hannah|iris|jessica|julia|kate|laura|lucy|luna|maggie|maya|nina|ruby|sarah|sophie|tessa|victoria|zoe)\b/)) {
+                return 'female';
+            }
+            
+            // Common male voice names
+            if (unknownName.match(/\b(alex|adam|andrew|arthur|benjamin|brandon|brian|carlos|charles|daniel|david|diego|eric|evan|gabriel|george|grant|gregory|henry|ian|jack|jacob|james|jason|john|jonathan|joseph|josue|julian|justin|kevin|liam|louis|luc|lucas|luke|marcus|matthew|michael|miguel|nathan|nicholas|noah|oliver|oscar|pablo|paul|peter|ravi|raymond|richard|robert|roger|ryan|samuel|sean|sergio|simon|stephen|steve|thomas|timothy|tom|tony|vincent|walter|william|xavier|zachary)\b/)) {
+                return 'male';
+            }
+            
+            // Default based on pitch (heuristic)
+            return 'unknown';
+        }
+
+        function loadSystemVoices() {
+            allSystemVoices = speechSynthesis.getVoices();
+            
+            // Filter voices by English language
+            const englishVoices = allSystemVoices.filter(v => v.lang.startsWith('en-'));
+            
+            // Properly separate by gender
+            maleVoices = englishVoices.filter(v => detectVoiceGender(v) === 'male');
+            femaleVoices = englishVoices.filter(v => detectVoiceGender(v) === 'female');
+            
+            // If we have unknown voices, add them to the list with more voices
+            const unknownVoices = englishVoices.filter(v => detectVoiceGender(v) === 'unknown');
+            
+            // Distribute unknown voices based on index (odd = male, even = female for better distribution)
+            unknownVoices.forEach((voice, idx) => {
+                if (idx % 2 === 0) {
+                    femaleVoices.push(voice);
+                } else {
+                    maleVoices.push(voice);
+                }
+            });
+
+            // Ensure minimum voices
+            if (maleVoices.length === 0 && englishVoices.length > 0) {
+                maleVoices = [englishVoices[0]];
+            }
+            if (femaleVoices.length === 0 && englishVoices.length > 1) {
+                femaleVoices = [englishVoices[1]];
+            }
+            if (femaleVoices.length === 0 && englishVoices.length > 0) {
+                femaleVoices = [englishVoices[0]];
+            }
+
+            // Sort by language for better organization
+            maleVoices.sort((a, b) => a.lang.localeCompare(b.lang));
+            femaleVoices.sort((a, b) => a.lang.localeCompare(b.lang));
+
+            renderVoiceGrids();
+            
+            // Select first female voice
+            if (femaleVoices.length > 0) {
+                selectVoice(femaleVoices[0]);
+            } else if (maleVoices.length > 0) {
+                selectVoice(maleVoices[0]);
+            }
+        }
+
+        function renderVoiceGrids() {
+            // Render male voices
+            const maleGrid = document.getElementById('maleVoicesGrid');
+            maleGrid.innerHTML = '';
+            maleVoices.forEach((voice, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'voice-btn';
+                btn.id = `voice-male-${idx}`;
+                const accent = getAccentFromLang(voice.lang);
+                const voiceLabel = voice.name.replace(/ - .*/g, '').substring(0, 25);
+                btn.innerHTML = `
+                    <div class="voice-icon">👨‍🦱</div>
+                    <div style="font-size: 0.8rem; font-weight: 500;">${voiceLabel}</div>
+                    <div style="font-size: 0.7rem; color: rgba(248, 187, 208, 0.7);">${accent}</div>
+                `;
+                btn.onclick = () => selectVoice(voice);
+                maleGrid.appendChild(btn);
+            });
+
+            // Render female voices
+            const femaleGrid = document.getElementById('femaleVoicesGrid');
+            femaleGrid.innerHTML = '';
+            femaleVoices.forEach((voice, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'voice-btn';
+                btn.id = `voice-female-${idx}`;
+                const accent = getAccentFromLang(voice.lang);
+                const voiceLabel = voice.name.replace(/ - .*/g, '').substring(0, 25);
+                btn.innerHTML = `
+                    <div class="voice-icon">👩‍🦱</div>
+                    <div style="font-size: 0.8rem; font-weight: 500;">${voiceLabel}</div>
+                    <div style="font-size: 0.7rem; color: rgba(248, 187, 208, 0.7);">${accent}</div>
+                `;
+                btn.onclick = () => selectVoice(voice);
+                femaleGrid.appendChild(btn);
+            });
+        }
+
+        function selectVoice(voiceObj) {
+            // Remove active class from all voice buttons
+            document.querySelectorAll('.voice-btn.active').forEach(btn => btn.classList.remove('active'));
+            
+            selectedVoice = voiceObj;
+
+            // Mark the button as active
+            let targetId = null;
+            if (maleVoices.includes(voiceObj)) {
+                targetId = `voice-male-${maleVoices.indexOf(voiceObj)}`;
+            } else if (femaleVoices.includes(voiceObj)) {
+                targetId = `voice-female-${femaleVoices.indexOf(voiceObj)}`;
+            }
+
+            if (targetId) {
+                const btn = document.getElementById(targetId);
+                if (btn) btn.classList.add('active');
+            }
+
+            // If preview is playing, restart with new voice
+            if (isPreviewPlaying) {
+                stopPreview();
+                setTimeout(() => {
+                    previewAffirmation();
+                }, 100);
+            }
+        }
+
+        function initializeAffirmationCreator() {
+            // Set up character counter
+            const textArea = document.getElementById('affirmationText');
+            if (!textArea.hasAttribute('data-initialized')) {
+                textArea.addEventListener('input', function() {
+                    document.getElementById('charCount').textContent = this.value.length;
+                });
+                textArea.setAttribute('data-initialized', 'true');
+            }
+
+            loadSystemVoices();
+        }
+
+        function switchVoiceTab(gender) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            if (gender === 'male') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            } else {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+            }
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            if (gender === 'male') {
+                document.getElementById('male-voices').classList.add('active');
+            } else {
+                document.getElementById('female-voices').classList.add('active');
+            }
+        }
+
+        function updatePitchDisplay() {
+            const value = document.getElementById('pitchControl').value;
+            document.getElementById('pitchValue').textContent = parseFloat(value).toFixed(1);
+            
+            // If preview is playing, update it in real-time
+            if (isPreviewPlaying) {
+                stopPreview();
+                setTimeout(() => {
+                    previewAffirmation();
+                }, 50);
+            }
+        }
+
+        function updateRateDisplay() {
+            const value = document.getElementById('rateControl').value;
+            document.getElementById('rateValue').textContent = parseFloat(value).toFixed(1);
+            
+            // If preview is playing, update it in real-time
+            if (isPreviewPlaying) {
+                stopPreview();
+                setTimeout(() => {
+                    previewAffirmation();
+                }, 50);
+            }
+        }
+
+        function updateVolumeDisplay() {
+            const value = document.getElementById('volumeControl').value;
+            document.getElementById('volumeValue').textContent = Math.round(value * 100);
+            
+            // If preview is playing, update it in real-time
+            if (isPreviewPlaying && currentUtterance) {
+                currentUtterance.volume = parseFloat(value);
+            }
+        }
+
+        function previewAffirmation() {
+            const text = document.getElementById('affirmationText').value.trim();
+            if (!text) {
+                alert('Please write an affirmation first!');
+                return;
+            }
+
+            if (!selectedVoice) {
+                alert('Please select a voice first!');
+                return;
+            }
+
+            // Stop any existing speech
+            speechSynthesis.cancel();
+
+            // Get voice parameters
+            const pitch = parseFloat(document.getElementById('pitchControl').value);
+            const rate = parseFloat(document.getElementById('rateControl').value);
+            const volume = parseFloat(document.getElementById('volumeControl').value);
+
+            // Create utterance
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            currentUtterance.voice = selectedVoice;
+            currentUtterance.pitch = pitch;
+            currentUtterance.rate = rate;
+            currentUtterance.volume = volume;
+
+            // Track playback state
+            currentUtterance.onstart = () => {
+                isPreviewPlaying = true;
+            };
+
+            currentUtterance.onend = () => {
+                isPreviewPlaying = false;
+            };
+
+            currentUtterance.onerror = (event) => {
+                console.error('Speech synthesis error:', event);
+                isPreviewPlaying = false;
+            };
+
+            // Speak
+            speechSynthesis.speak(currentUtterance);
+        }
+
+        function stopPreview() {
+            speechSynthesis.cancel();
+            currentUtterance = null;
+            isPreviewPlaying = false;
+        }
+
+        function exportAffirmation() {
+            const text = document.getElementById('affirmationText').value.trim();
+            if (!text) {
+                alert('Please write an affirmation first!');
+                return;
+            }
+
+            if (!selectedVoice) {
+                alert('Please select a voice first!');
+                return;
+            }
+
+            // Show saving status
+            const exportBtn = document.getElementById('exportBtn');
+            const originalText = exportBtn.textContent;
+            exportBtn.textContent = '⏳ Saving...';
+            exportBtn.disabled = true;
+
+            // Get voice parameters
+            const pitch = parseFloat(document.getElementById('pitchControl').value);
+            const rate = parseFloat(document.getElementById('rateControl').value);
+            const volume = parseFloat(document.getElementById('volumeControl').value);
+
+            try {
+                // Create audio context
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const destination = audioContext.createMediaStreamAudioDestination();
+                
+                // Create media recorder
+                mediaRecorder = new MediaRecorder(destination.stream);
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = (event) => {
+                    audioChunks.push(event.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    // Create blob from chunks
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    
+                    // Create download link
+                    const url = URL.createObjectURL(audioBlob);
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.download = `affirmation-${new Date().getTime()}.webm`;
+                    
+                    // Trigger download
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    
+                    // Cleanup
+                    URL.revokeObjectURL(url);
+                    
+                    // Reset button
+                    exportBtn.textContent = originalText;
+                    exportBtn.disabled = false;
+                    
+                    alert('✅ Affirmation audio saved successfully! Check your Downloads folder.');
+                };
+
+                // Start recording
+                mediaRecorder.start();
+
+                // Create utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.voice = selectedVoice;
+                utterance.pitch = pitch;
+                utterance.rate = rate;
+                utterance.volume = volume;
+
+                // When speech ends, stop recording
+                utterance.onend = () => {
+                    setTimeout(() => {
+                        mediaRecorder.stop();
+                    }, 100);
+                };
+
+                // Speak
+                speechSynthesis.speak(utterance);
+
+            } catch (error) {
+                console.error('Export error:', error);
+                exportBtn.textContent = originalText;
+                exportBtn.disabled = false;
+                alert('⚠️ Audio export requires a modern browser with Web Audio API support. Please try a different browser or ensure permissions are granted.');
+            }
+        }
+
+        // Initialize when voices are loaded
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = () => {
+                if (speechSynthesis.getVoices().length > 0) {
+                    initializeAffirmationCreator();
+                }
+            };
+        }
+
+        // Initialize on page load if voices already available
+        if (speechSynthesis.getVoices().length > 0) {
+            setTimeout(() => initializeAffirmationCreator(), 100);
+        } else {
+            // Fallback initialization
+            setTimeout(() => initializeAffirmationCreator(), 1000);
+        }
+    </script>
+</body>
+</html>
